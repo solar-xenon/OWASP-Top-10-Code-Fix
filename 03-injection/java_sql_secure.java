@@ -1,0 +1,7 @@
+// Secure: Uses prepared statements to prevent SQL Injection
+
+String username = request.getParameter("username");
+String query = "SELECT * FROM users WHERE username = ?";
+PreparedStatement pstmt = connection.prepareStatement(query);
+pstmt.setString(1, username);
+ResultSet rs = pstmt.executeQuery();
